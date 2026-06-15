@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DownloadXBookmarks — Export X.com Bookmarks</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header>
+      <h1>📥 DownloadXBookmarks</h1>
+      <p class="subtitle">Export all your X.com bookmarks — no API key, no 800 limit</p>
+    </header>
+
+    <!-- Status Panel -->
+    <section id="status-panel" class="panel">
+      <h2>🔌 Connection Status</h2>
+      <div class="status-grid">
+        <div class="status-item">
+          <span class="status-dot" id="dot-creds"></span>
+          <span class="status-label">Credentials</span>
+          <span class="status-value" id="creds-status">Checking...</span>
+        </div>
+        <div class="status-item">
+          <span class="status-dot" id="dot-queryids"></span>
+          <span class="status-label">Query IDs</span>
+          <span class="status-value" id="queryids-status">Checking...</span>
+        </div>
+        <div class="status-item">
+          <span class="status-dot" id="dot-user"></span>
+          <span class="status-label">User</span>
+          <span class="status-value" id="user-status">Checking...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Action Panel -->
+    <section id="action-panel" class="panel">
+      <h2>⚡ Export</h2>
+      <div class="action-bar">
+        <button id="btn-start" class="btn btn-primary">▶ Start Export</button>
+        <button id="btn-pause" class="btn btn-warning" disabled>⏸ Pause</button>
+        <button id="btn-stop" class="btn btn-danger" disabled>⏹ Stop</button>
+        <button id="btn-reset" class="btn btn-outline">🗑 Reset Data</button>
+      </div>
+      <div class="format-options">
+        <label>Export format:</label>
+        <select id="export-format">
+          <option value="json">JSON</option>
+          <option value="csv">CSV</option>
+          <option value="markdown">Markdown</option>
+        </select>
+        <label class="checkbox-label">
+          <input type="checkbox" id="include-folders" checked>
+          Include folder info
+        </label>
+      </div>
+    </section>
+
+    <!-- Progress Panel -->
+    <section id="progress-panel" class="panel" style="display:none;">
+      <h2>📊 Progress</h2>
+      <div class="progress-grid">
+        <div class="progress-item">
+          <span class="progress-label">Phase</span>
+          <span class="progress-value" id="phase">Idle</span>
+        </div>
+        <div class="progress-item">
+          <span class="progress-label">Bookmarks</span>
+          <span class="progress-value" id="bookmark-count">0</span>
+        </div>
+        <div class="progress-item">
+          <span class="progress-label">Pages</span>
+          <span class="progress-value" id="page-count">0</span>
+        </div>
+        <div class="progress-item">
+          <span class="progress-label">Speed</span>
+          <span class="progress-value" id="speed">-</span>
+        </div>
+        <div class="progress-item">
+          <span class="progress-label">Elapsed</span>
+          <span class="progress-value" id="elapsed">0s</span>
+        </div>
+        <div class="progress-item">
+          <span class="progress-label">Rate Limit</span>
+          <span class="progress-value" id="rate-limit">OK</span>
+        </div>
+      </div>
+      <!-- Progress bar -->
+      <div class="progress-bar-container" id="progress-bar-container" style="display:none;">
+        <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+      </div>
+    </section>
+
+    <!-- Log Panel -->
+    <section id="log-panel" class="panel">
+      <h2>📝 Log</h2>
+      <div class="log-controls">
+        <button id="btn-clear-log" class="btn btn-small btn-outline">Clear</button>
+        <label class="checkbox-label">
+          <input type="checkbox" id="auto-scroll" checked>
+          Auto-scroll
+        </label>
+      </div>
+      <div id="log-container">
+        <div class="log-entry log-info">[DXB] App initialized. Waiting for credentials...</div>
+      </div>
+    </section>
+
+    <!-- Results Panel -->
+    <section id="results-panel" class="panel" style="display:none;">
+      <h2>✅ Export Complete</h2>
+      <div id="results-summary"></div>
+      <div class="download-bar">
+        <button id="btn-download-json" class="btn btn-success">📄 Download JSON</button>
+        <button id="btn-download-csv" class="btn btn-success">📊 Download CSV</button>
+        <button id="btn-download-md" class="btn btn-success">📝 Download Markdown</button>
+      </div>
+    </section>
+
+    <!-- Prompt Panel (when query IDs missing) -->
+    <section id="prompt-panel" class="panel" style="display:none;">
+      <h2>🔑 Need Login Session</h2>
+      <p>Please open <a href="https://x.com" target="_blank">x.com</a> in a tab and make sure you're logged in. Then refresh this page or click the button below.</p>
+      <button id="btn-refresh-status" class="btn btn-primary">🔄 Refresh Status</button>
+    </section>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

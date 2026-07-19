@@ -1,17 +1,17 @@
 # DownloadXBookmarks
 
-> Export all your X.com (Twitter) bookmarks with folder support — no API key required, no 800 limit.
+> Export all your X.com (Twitter) bookmarks with folder support - no API key required, no 800 limit.
 
 ## Features
 
-- ✅ **Full export** — no 800-tweet limit, gets every single bookmark
-- ✅ **Folder support** — preserves X Premium folder structure with tweet-to-folder mapping
-- ✅ **Multiple formats** — JSON (structured), CSV (spreadsheet), Markdown (readable)
-- ✅ **No API key** — uses your existing browser login session
-- ✅ **Auto-adaptive** — passively captures GraphQL query IDs, survives X.com updates
-- ✅ **Rate limited** — built-in 2.5s + jitter delay to protect your account
-- ✅ **Resumable** — data stored in IndexedDB, can pause/resume
-- ✅ **Privacy-first** — all data stays local, nothing sent to external servers
+- ✅ **Full export** - no 800-tweet limit, gets every single bookmark
+- ✅ **Folder support** - preserves X Premium folder structure with tweet-to-folder mapping
+- ✅ **Multiple formats** - JSON (structured), CSV (spreadsheet), Markdown (readable)
+- ✅ **No API key** - uses your existing browser login session
+- ✅ **Auto-adaptive** - passively captures GraphQL query IDs, survives X.com updates
+- ✅ **Rate limited** - built-in 2.5s + jitter delay to protect your account
+- ✅ **Resumable** - data stored in IndexedDB, can pause/resume
+- ✅ **Privacy-first** - all data stays local, nothing sent to external servers
 
 ## Installation
 
@@ -29,7 +29,7 @@
 
 ## Usage
 
-1. **Log into X.com** — Open [x.com](https://x.com) and make sure you're logged in
+1. **Log into X.com** - Open [x.com](https://x.com) and make sure you're logged in
 2. **Click the extension icon** → opens the export dashboard
 3. Check that credentials show green ("Ready")
 4. Click **Start Export**
@@ -80,14 +80,31 @@ Phase 3: Cross-reference tweet↔folder mapping
 Data stored in IndexedDB → download as JSON/CSV/Markdown
 ```
 
-The extension uses x.com's **internal GraphQL API** (the same one the web client uses), so there's no 800-tweet limit. Credentials are captured passively via `chrome.webRequest` — no manual token copying needed.
+The extension uses x.com's **internal GraphQL API** (the same one the web client uses), so there's no 800-tweet limit. Credentials are captured passively via `chrome.webRequest` - no manual token copying needed.
 
 ## Technical Stack
 
-- **Manifest V3** — Chrome extension standard
-- **Dexie.js** — IndexedDB wrapper (zero-build, single file dependency)
-- **No bundler** — pure ES modules, zero build step
-- **Options Page** — main runtime environment (avoids Service Worker 30s limit)
+- **Manifest V3** - Chrome extension standard
+- **Dexie.js** - IndexedDB wrapper (zero-build, single file dependency)
+- **No bundler** - pure ES modules, zero build step
+- **Options Page** - main runtime environment (avoids Service Worker 30s limit)
+
+## Xquik Payload Adapter
+
+`lib/xquik.js` converts Xquik tweet lookup and search responses into this
+project's bookmark export shape. The adapter is a local transformation module;
+it does not send credentials or make network requests.
+
+```js
+import { normalizeXquikExport } from './lib/xquik.js';
+
+const bookmarkExport = normalizeXquikExport(xquikResponse);
+```
+
+- [Xquik API documentation](https://docs.xquik.com/api-reference/overview)
+- [Xquik X/Twitter Scraper source](https://github.com/Xquik-dev/x-twitter-scraper)
+
+Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.
 
 ## Project Structure
 
@@ -119,10 +136,10 @@ DownloadXBookmarks/
 
 ## Privacy
 
-- **All data stays local** — bookmarks are fetched by your browser and stored in IndexedDB
-- **No external servers** — no telemetry, no analytics, no data collection
-- **Only connects to x.com** — the extension only requests permissions for `x.com` and `twitter.com`
-- **OAuth stays in-browser** — your login session is never exposed to the extension
+- **All data stays local** - bookmarks are fetched by your browser and stored in IndexedDB
+- **No external servers** - no telemetry, no analytics, no data collection
+- **Only connects to x.com** - the extension only requests permissions for `x.com` and `twitter.com`
+- **OAuth stays in-browser** - your login session is never exposed to the extension
 
 ## Rate Limiting
 
@@ -135,9 +152,9 @@ The extension implements aggressive rate limiting to avoid account suspension:
 
 ## Known Limitations
 
-- **Folder support requires X Premium (Blue)** — the `BookmarkFoldersSlice` endpoint is only available to paid subscribers
-- **Query IDs rotate** — x.com changes GraphQL query IDs every 2-4 weeks; the extension captures them automatically via webRequest
-- **First-time setup** — you need to visit x.com in a tab first so the extension can capture authentication headers
+- **Folder support requires X Premium (Blue)** - the `BookmarkFoldersSlice` endpoint is only available to paid subscribers
+- **Query IDs rotate** - x.com changes GraphQL query IDs every 2-4 weeks; the extension captures them automatically via webRequest
+- **First-time setup** - you need to visit x.com in a tab first so the extension can capture authentication headers
 
 ## License
 
